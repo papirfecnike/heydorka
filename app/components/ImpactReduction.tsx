@@ -5,28 +5,27 @@
 import type { ReactNode } from "react";
 
 const BEFORE_TEXT: [number, number][] = [
-  [40, 900], [34, 800], [30, 700], [28, 700], [24, 700], [22, 800], [20, 900],
-  [20, 700], [18, 800], [18, 600], [17, 700], [16, 700], [15, 700], [14, 700],
-  [14, 600], [14, 400], [13, 800], [13, 700], [13, 600], [13, 500], [13, 400],
-  [12, 700], [12, 600], [12, 500], [12, 400], [11, 800], [11, 700], [11, 400],
-  [10, 400],
+  [40, 900], [34, 800], [30, 700], [28, 700], [24, 700], [20, 700], [18, 600],
+  [16, 700], [15, 800], [14, 700], [14, 400], [13, 900], [13, 800], [13, 700],
+  [13, 600], [13, 500], [13, 400], [12, 800], [12, 700], [12, 600], [12, 500],
+  [12, 400], [11, 800], [11, 700], [11, 600], [11, 500], [10, 700], [10, 400],
 ];
 const AFTER_TEXT: { role: string; size: number; weight: number; caps?: boolean }[] = [
   { role: "Display", size: 56, weight: 600 },
   { role: "Hero", size: 40, weight: 600 },
-  { role: "Headline", size: 32, weight: 600 },
+  { role: "Headline", size: 24, weight: 600 },
   { role: "Title", size: 20, weight: 600 },
   { role: "Body", size: 16, weight: 400 },
   { role: "Meta", size: 14, weight: 400 },
-  { role: "Label", size: 12, weight: 600, caps: true },
+  { role: "Label", size: 12, weight: 400, caps: true },
 ];
 
 const BEFORE_COLORS = [
-  "#eceef1", "#ffffff", "#2563eb", "#2f3133", "#d0d3d8", "#595b5e", "#378add",
-  "#888888", "#000000", "#e3e5e8", "#1f2122", "#184ec6", "#b5d4f4", "#185fa5",
-  "#f3f4f6", "#c9ccd1", "#e8f0fe", "#d6d9dd", "#f8f9fa", "#065f46", "#d1fae5",
-  "#fafafa", "#92400e", "#fef3c7", "#dc2626", "#3730a3", "#e0e7ff", "#5b21b6",
-  "#ede9fe", "#16a34a",
+  "#e4e6ea", "#ffffff", "#2563eb", "#92400e", "#fef3c7", "#16a34a", "#2f3133",
+  "#d0d3d8", "#595b5e", "#378add", "#dc2626", "#888888", "#c9ccd1", "#000000",
+  "#e3e5e8", "#1f2122", "#185fa5", "#b5d4f4", "#184ec6", "#f3f4f6", "#e8f0fe",
+  "#d6d9dd", "#f8f9fa", "#065f46", "#d1fae5", "#fafafa", "#3730a3", "#e0e7ff",
+  "#5b21b6", "#ede9fe", "#eceef1",
 ];
 // Interface colors: each status comes as a duo, the color and its tint.
 // Info shares the action color, so the count below is of unique values.
@@ -43,7 +42,7 @@ const AFTER_COLOR_COUNT = new Set(AFTER_COLORS.flatMap((g) => g.colors)).size;
 // Charts and graphs: distinct, friendly hues that never mean a status.
 const DATAVIZ = ["#7c5cff", "#0ea5a4", "#f59e0b", "#ec4899", "#3b82f6", "#84cc16"];
 
-const BEFORE_RADII = [3, 4, 6, 8, 10, 12, 14, 16, 18];
+const BEFORE_RADII = [2, 3, 4, 6, 8, 10, 12, 14, 16, 18];
 const OUTER_RADIUS = 16;
 const RADIUS_STEP = 8;
 
