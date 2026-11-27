@@ -1,7 +1,11 @@
 import { useEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 import type { BeforeAfterScreen } from "../data/defaultsScreens";
 
+// Product screens are built at a fixed width and scaled to their pane.
 const SCREEN_WIDTH = 760;
+// From this container width, before and after sit side by side.
+const SIDE_BY_SIDE = 1000;
 
 type Audit = { t: number; r: number; c: number };
 
@@ -39,94 +43,140 @@ function BeforeAfter({
   index: number;
 }) {
   const [view, setView] = useState<"b" | "a">("b");
-  const [scale, setScale] = useState(1);
-  const [height, setHeight] = useState<number>();
+  const [wide, setWide] = useState(false);
+  const [paneWidth, setPaneWidth] = useState(0);
+  // Unscaled height of the taller screen; both screens get it, so
+  // switching never makes the page jump.
+  const [screenHeight, setScreenHeight] = useState(0);
   const [audit, setAudit] = useState<{ b: Audit; a: Audit }>();
-  const stageRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const paneRef = useRef<HTMLDivElement>(null);
   const beforeRef = useRef<HTMLDivElement>(null);
   const afterRef = useRef<HTMLDivElement>(null);
 
-  // Fit the fixed-width product screen into the column.
-  useEffect(() => {
-    const stage = stageRef.current;
-    if (!stage) return;
-    const fit = () => {
-      // Closed accordions have no width yet; wait until it opens.
-      if (!stage.clientWidth) return;
-      const k = Math.min(1, stage.clientWidth / SCREEN_WIDTH);
-      const visible = (view === "b" ? beforeRef : afterRef).current;
-      setScale(k);
-      if (visible) setHeight(visible.offsetHeight * k);
-    };
-    fit();
-    const ro = new ResizeObserver(fit);
-    ro.observe(stage);
-    return () => ro.disconnect();
-  }, [view]);
-
+  // The style audit reads computed styles, which works even while hidden.
   useEffect(() => {
     const b = beforeRef.current?.firstElementChild;
     const a = afterRef.current?.firstElementChild;
     if (b && a) setAudit({ b: measure(b), a: measure(a) });
   }, []);
 
+  // Unscaled height of both screens. offsetHeight is 0 for hidden
+  // screens, so both are shown for the moment of reading.
+  const measureHeight = () => {
+    const wrappers = [beforeRef.current, afterRef.current];
+    if (wrappers.some((w) => !w?.firstElementChild)) return 0;
+    const was = wrappers.map((w) => w!.hidden);
+    wrappers.forEach((w) => (w!.hidden = false));
+    const h = Math.max(
+      ...wrappers.map((w) => (w!.firstElementChild as HTMLElement).offsetHeight)
+    );
+    wrappers.forEach((w, i) => (w!.hidden = was[i]));
+    return h;
+  };
+
+  // Choose the layout from the available width, and scale screens to it.
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const fit = () => {
+      // Closed accordions have no width yet; wait until it opens.
+      if (!root.clientWidth) return;
+      setWide(root.clientWidth >= SIDE_BY_SIDE);
+      if (paneRef.current) setPaneWidth(paneRef.current.clientWidth);
+      setScreenHeight((h) => h || measureHeight());
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(root);
+    if (paneRef.current) ro.observe(paneRef.current);
+    return () => ro.disconnect();
+  }, [wide]);
+
+  const scale = paneWidth ? paneWidth / SCREEN_WIDTH : 1;
+  const stageStyle: CSSProperties = {
+    height: screenHeight ? screenHeight * scale : undefined,
+  };
+  const screenStyle = {
+    width: SCREEN_WIDTH,
+    transform: `scale(${scale})`,
+    "--ba-h": screenHeight ? `${screenHeight}px` : "auto",
+  } as CSSProperties;
+
+  const screen = (k: "b" | "a") => (
+    <div
+      ref={k === "b" ? beforeRef : afterRef}
+      className="ba-screen"
+      hidden={!wide && view !== k}
+      style={screenStyle}
+      aria-label={`${example.title}, ${k === "b" ? "before" : "after"}`}
+      dangerouslySetInnerHTML={{
+        __html: k === "b" ? example.before : example.after,
+      }}
+    />
+  );
+
+  const kpis = audit && (
+    <div className="ba-kpis" aria-label="Measured on these screens">
+      {(
+        [
+          ["t", "text styles"],
+          ["c", "colors"],
+          ["r", "corner radii"],
+        ] as const
+      ).map(([k, label]) => (
+        <div key={k} className="ba-kpi">
+          <b>
+            {audit.b[k]} <span aria-hidden="true">→</span> {audit.a[k]}
+          </b>
+          <span>{label}</span>
+        </div>
+      ))}
+    </div>
+  );
+
   return (
-    <div className="ba">
+    <div className={`ba ${wide ? "ba-wide" : "ba-narrow"}`} ref={rootRef}>
       <div className="ba-head">
         <h4>
           {index + 1} · {example.title}
         </h4>
-        <div className="ba-seg" role="group" aria-label={`Show ${example.title}`}>
-          <button type="button" aria-pressed={view === "b"} onClick={() => setView("b")}>
-            Before
-          </button>
-          <button type="button" aria-pressed={view === "a"} onClick={() => setView("a")}>
-            After
-          </button>
-        </div>
+        {!wide && (
+          <div className="ba-seg" role="group" aria-label={`Show ${example.title}`}>
+            <button type="button" aria-pressed={view === "b"} onClick={() => setView("b")}>
+              Before
+            </button>
+            <button type="button" aria-pressed={view === "a"} onClick={() => setView("a")}>
+              After
+            </button>
+          </div>
+        )}
       </div>
 
-      <div className="ba-stage" ref={stageRef} style={{ height }}>
-        {(["b", "a"] as const).map((k) => (
-          <div
-            key={k}
-            ref={k === "b" ? beforeRef : afterRef}
-            className="ba-screen"
-            hidden={view !== k}
-            style={{
-              width: SCREEN_WIDTH,
-              transform: `scale(${scale})`,
-              left: `calc((100% - ${SCREEN_WIDTH * scale}px) / 2)`,
-            }}
-            aria-label={`${example.title}, ${k === "b" ? "before" : "after"}`}
-            dangerouslySetInnerHTML={{
-              __html: k === "b" ? example.before : example.after,
-            }}
-          />
-        ))}
-      </div>
-
-      {audit && (
-        <div className="ba-audit">
-          <div>
-            <b>
-              {audit.b.t} <s>→</s> {audit.a.t}
-            </b>
-            text styles
-          </div>
-          <div>
-            <b>
-              {audit.b.r} <s>→</s> {audit.a.r}
-            </b>
-            corner radii
-          </div>
-          <div>
-            <b>
-              {audit.b.c} <s>→</s> {audit.a.c}
-            </b>
-            colors
-          </div>
+      {wide ? (
+        <div className="ba-compare">
+          <figure className="ba-pane">
+            <figcaption>Before</figcaption>
+            <div className="ba-stage" ref={paneRef} style={stageStyle}>
+              {screen("b")}
+            </div>
+          </figure>
+          {kpis}
+          <figure className="ba-pane">
+            <figcaption>After</figcaption>
+            <div className="ba-stage" style={stageStyle}>
+              {screen("a")}
+            </div>
+          </figure>
         </div>
+      ) : (
+        <>
+          <div className="ba-stage" ref={paneRef} style={stageStyle}>
+            {screen("b")}
+            {screen("a")}
+          </div>
+          {kpis}
+        </>
       )}
 
       <ul className="ba-fixes">

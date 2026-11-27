@@ -153,7 +153,9 @@ function Craft() {
               page types
             </span>
             <span className="craft-case-meta">
-              <span className="craft-role">Head of Design · 2025–ongoing</span>
+              <span className="craft-role">
+                Head of Design · Element Logic · 2025–ongoing
+              </span>
               <span className="craft-focus">
                 Design systems, visual consistency, UX audit, rollout
                 strategy, warehouse software
@@ -245,6 +247,7 @@ function Craft() {
 
             <div className="craft-impact-outcome">
               <div>
+                <h3>What it changes</h3>
                 <p>
                   <strong>In the codebase,</strong> one-off values become a
                   small set of shared tokens and eight page-type rules. Each

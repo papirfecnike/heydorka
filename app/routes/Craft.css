@@ -400,17 +400,41 @@ details[open] > .craft-case-summary .craft-case-title::before {
   color: #fff;
 }
 
+/* Side by side on wide containers, a Before/After switch on narrow ones.
+   Both screens share the taller screen's height (--ba-h), so the layout
+   never jumps when switching. */
+.ba-compare {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: var(--m);
+  align-items: center;
+}
+
+.ba-pane {
+  margin: 0;
+  min-width: 0;
+}
+
+.ba-pane figcaption {
+  margin: 0 0 var(--xs);
+  font-size: var(--text-s);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
 .ba-stage {
   position: relative;
   overflow: hidden;
   border-radius: var(--radius-s);
   border: 1px solid var(--border);
-  background: #d9d7d2;
 }
 
 .ba-screen {
   position: absolute;
   top: 0;
+  left: 0;
   transform-origin: 0 0;
 }
 
@@ -418,34 +442,51 @@ details[open] > .craft-case-summary .craft-case-title::before {
   display: none;
 }
 
-.ba-audit {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--s);
-  margin: var(--s) 0 0;
+.ba-screen > .scr {
+  min-height: var(--ba-h);
 }
 
-.ba-audit div {
-  padding: var(--s) var(--m);
+/* Measured counts: a narrow column between the screens when side by
+   side, a centered row under the screen otherwise. */
+.ba-kpis {
+  display: flex;
+  justify-content: center;
+  gap: var(--s);
+}
+
+.ba-wide .ba-kpis {
+  flex-direction: column;
+  margin-top: calc(var(--text-s) + var(--xs));
+}
+
+.ba-narrow .ba-kpis {
+  flex-wrap: wrap;
+  margin-top: var(--s);
+}
+
+.ba-kpi {
+  min-width: 92px;
+  padding: var(--xs) var(--s);
+  text-align: center;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   font-size: var(--text-s);
+  line-height: 1.3;
   color: var(--text-muted);
 }
 
-.ba-audit b {
+.ba-kpi b {
   display: block;
-  font-size: var(--text-xl);
-  font-weight: 600;
+  font-size: var(--text-l);
+  font-weight: 700;
   color: var(--text);
   font-variant-numeric: tabular-nums;
 }
 
-.ba-audit s {
-  text-decoration: none;
+.ba-kpi b span {
   font-weight: 400;
-  color: var(--text-muted);
+  color: var(--accent);
 }
 
 .ba-fixes {
@@ -520,11 +561,6 @@ details[open] > .craft-case-summary .craft-case-title::before {
 .ba-stage .a .info { color: var(--c-info); background: var(--c-info-t); }
 .ba-stage .a .num { font-variant-numeric: tabular-nums; text-align: right; }
 
-@media (max-width: 800px) {
-  .ba-audit div {
-    padding: var(--xs) var(--s);
-  }
-}
 
 /* =========================================================
    IMPACT REDUCTION VISUAL (Defaults over decisions)
