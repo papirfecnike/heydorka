@@ -2,6 +2,7 @@ import "./CV.css";
 import cv from "../data/cv";
 import CVSection from "../components/CVSection";
 import cvPdf from "../assets/Dora_Makszy_CV.pdf?url";
+import caseStudiesPdf from "../assets/Dora-Makszy-Case-studies.pdf?url";
 import type { Route } from "../+types/root";
 
 export function meta({}: Route.MetaArgs) {
@@ -28,6 +29,10 @@ function CV() {
         <div className="cv-actions">
           <a href={cvPdf} download className="link-underline">
             Download CV (PDF)
+          </a>
+
+          <a href={caseStudiesPdf} download className="link-underline">
+            Download case studies (PDF)
           </a>
 
           <a
