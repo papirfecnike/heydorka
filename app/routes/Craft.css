@@ -580,6 +580,8 @@ details[open] > .craft-case-summary .craft-case-title::before {
 .ba-stage .a .fld { position: relative; display: flex; align-items: baseline; gap: 6px; padding: 14px 12px 12px; border: 1px solid #c6cad0; border-radius: var(--r-inner); }
 .ba-stage .a .chev { margin-left: auto; color: var(--c-ink2); }
 .ba-stage .a .fld.sm { min-width: 128px; padding: 9px 10px 7px; }
+/* On the page background, the label cut-out matches the page, not white */
+.ba-stage .a .fld.sm .fl { background: #f3f4f6; }
 .ba-stage .a .fl { position: absolute; top: -8px; left: 10px; padding: 0 4px; background: #fff; font: 400 12px/16px system-ui, sans-serif; color: var(--c-ink2); }
 
 /* Settings: two balanced cards; related settings grouped, sections split by a subtle line */

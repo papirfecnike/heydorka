@@ -193,11 +193,8 @@ function Craft() {
               spacing.
             </p>
             <p>
-              Now the product works and is in production. That made it the
-              right time to get its design system, UI layout and appearance
-              right, for two very different situations: operators at touch
-              terminals on the warehouse floor, often wearing gloves, and
-              supervisors and planners at a desk with dense data.
+              The time had come to mature the user interface, so that its
+              quality matches the quality of the product's functionality.
             </p>
 
             <div className="craft-section-divider" />
