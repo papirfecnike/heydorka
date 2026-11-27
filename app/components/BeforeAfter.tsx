@@ -54,25 +54,29 @@ function BeforeAfter({
   const beforeRef = useRef<HTMLDivElement>(null);
   const afterRef = useRef<HTMLDivElement>(null);
 
-  // The style audit reads computed styles, which works even while hidden.
-  useEffect(() => {
-    const b = beforeRef.current?.firstElementChild;
-    const a = afterRef.current?.firstElementChild;
-    if (b && a) setAudit({ b: measure(b), a: measure(a) });
-  }, []);
-
-  // Unscaled height of both screens. offsetHeight is 0 for hidden
-  // screens, so both are shown for the moment of reading.
-  const measureHeight = () => {
+  // Reads both screens: the style audit and their natural, unscaled
+  // height. offsetHeight is 0 for hidden screens and the shared
+  // min-height would hide the real height, so both are lifted for the
+  // moment of reading.
+  //
+  // This runs on every fit, not once on mount: after navigating from
+  // another page the stylesheet can arrive after the first render, and
+  // measuring then counted unstyled screens (no radii, wrong sizes).
+  const measureScreens = () => {
     const wrappers = [beforeRef.current, afterRef.current];
-    if (wrappers.some((w) => !w?.firstElementChild)) return 0;
+    if (wrappers.some((w) => !w?.firstElementChild)) return;
+    const screens = wrappers.map((w) => w!.firstElementChild as HTMLElement);
     const was = wrappers.map((w) => w!.hidden);
     wrappers.forEach((w) => (w!.hidden = false));
-    const h = Math.max(
-      ...wrappers.map((w) => (w!.firstElementChild as HTMLElement).offsetHeight)
-    );
+    screens.forEach((el) => (el.style.minHeight = "0px"));
+    const h = Math.max(...screens.map((el) => el.offsetHeight));
+    const next = { b: measure(screens[0]), a: measure(screens[1]) };
+    screens.forEach((el) => (el.style.minHeight = ""));
     wrappers.forEach((w, i) => (w!.hidden = was[i]));
-    return h;
+    if (h) setScreenHeight(h);
+    setAudit((prev) =>
+      prev && JSON.stringify(prev) === JSON.stringify(next) ? prev : next
+    );
   };
 
   // Choose the layout from the available width, and scale screens to it.
@@ -84,13 +88,20 @@ function BeforeAfter({
       if (!root.clientWidth) return;
       setWide(root.clientWidth >= SIDE_BY_SIDE);
       if (paneRef.current) setPaneWidth(paneRef.current.clientWidth);
-      setScreenHeight((h) => h || measureHeight());
+      measureScreens();
     };
     fit();
     const ro = new ResizeObserver(fit);
     ro.observe(root);
     if (paneRef.current) ro.observe(paneRef.current);
-    return () => ro.disconnect();
+    // A late stylesheet or web font changes the screens without
+    // resizing the container, so measure again once the page has loaded.
+    window.addEventListener("load", fit);
+    document.fonts?.ready.then(fit);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("load", fit);
+    };
   }, [wide]);
 
   const scale = paneWidth ? paneWidth / SCREEN_WIDTH : 1;
