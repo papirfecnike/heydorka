@@ -7,6 +7,7 @@ import futurehomeHierarchy from "../assets/craft/futurehome/futurehome2.png";
 import futurehomePrototype from "../assets/craft/futurehome/futurehome3.png";
 import ImageCarousel from "../components/ImageCarousel";
 import BeforeAfter from "../components/BeforeAfter";
+import ImpactReduction from "../components/ImpactReduction";
 import defaultsScreens from "../data/defaultsScreens";
 
 export function meta({}: Route.MetaArgs) {
@@ -239,32 +240,11 @@ function Craft() {
 
             <div className="craft-section-divider" />
 
+            <h3>The impact</h3>
+            <ImpactReduction />
+
             <div className="craft-impact-outcome">
               <div>
-                <h3>The impact</h3>
-                <div className="craft-stats">
-                  <div className="craft-stat">
-                    <span className="craft-stat-number">27 → 4</span>
-                    <span className="craft-stat-label">
-                      text styles become four text roles: hero, title, body
-                      and meta
-                    </span>
-                  </div>
-                  <div className="craft-stat">
-                    <span className="craft-stat-number">30 → 11</span>
-                    <span className="craft-stat-label">
-                      colors become one action color, two text grays and
-                      four status colors with tints
-                    </span>
-                  </div>
-                  <div className="craft-stat">
-                    <span className="craft-stat-number">8 → 2</span>
-                    <span className="craft-stat-label">
-                      corner radii become one for containers and one for
-                      elements inside them
-                    </span>
-                  </div>
-                </div>
                 <p>
                   <strong>In the codebase,</strong> one-off values become a
                   small set of shared tokens and eight page-type rules. Each
