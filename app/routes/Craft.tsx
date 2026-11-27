@@ -218,16 +218,18 @@ function Craft() {
               </li>
               <li>
                 <strong>Turned the research into a report</strong> of what is
-                available now, and built screens showing what it could be.
+                available now, and built revised versions of the UI screens
+                to show what they could be.
               </li>
               <li>
-                <strong>Aligned with the stakeholders</strong> (front-end
-                engineers, UX designers and product managers) on the report's
-                suggestions.
+                <strong>Built the plan</strong> for incorporating the
+                suggestions phase by phase, on top of the plan already set by
+                upper management.
               </li>
               <li>
-                <strong>Built the plan</strong> for how we incorporate the
-                suggestions into the product, phase by phase.
+                <strong>Next: aligning with the stakeholders</strong>{" "}
+                (front-end engineers, UX designers and product managers) on
+                the report's suggestions before the first phase starts.
               </li>
             </ol>
 
