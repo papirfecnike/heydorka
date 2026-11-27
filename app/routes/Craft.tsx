@@ -163,34 +163,38 @@ function Craft() {
           <div className="accordion-content">
             <h3>At a glance</h3>
             <p>
-              A growing set of inconsistent screens, turned into a proposal
-              for a design framework: every screen of a page type gets good
-              visual defaults, so nobody has to decide them again. The work
-              covers an audit, the framework itself, before and after
-              concepts, and a phased rollout plan.
+              The company already had a portfolio of established products,
+              serving thousands of warehouses across the globe. Recently we
+              have been building an ecosystem in which all of these products
+              act as one, covering a warehouse's needs end to end.
+            </p>
+            <p>
+              The ecosystem's screens had grown inconsistent, so I turned
+              them into a proposal for a design framework: every screen of a
+              page type gets good visual defaults, so nobody has to decide
+              them again. The work covers research, the framework itself,
+              before and after concepts, and a plan for rolling it out.
             </p>
 
             <div className="craft-section-divider" />
 
             <h3>The challenge</h3>
             <p>
-              The platform runs warehouse operations. It is live with its
-              first customers and moving toward a broader market launch,
-              where many more people meet it for the first time: buyers in
-              demos, evaluators in tenders, new sites in training. It
-              serves two very different situations: operators at touch
-              terminals on the warehouse floor, reading at arm's length and
-              often wearing gloves, and supervisors and planners at a desk
-              with dense data and many screens side by side.
+              The agentic way of working changed how we approached problem
+              solving. The ecosystem started as an experiment, without design
+              being involved: an initial tool built by AI generated the
+              screens, but it didn't follow UX principles or UI best
+              practices. Screens of the same type looked and read
+              differently, which made the product harder to learn and every
+              new screen reopened the same questions about size, color and
+              spacing.
             </p>
             <p>
-              Several teams were building screens in parallel. The design
-              system worked well for behavior, but had no visual defaults
-              per page type. Each screen was decided locally, and locally
-              each decision was reasonable. Added up, screens of the same
-              type looked and read differently: harder to learn, read as
-              separate products in a demo, and reopened the same questions
-              about size, color and spacing with every new screen.
+              Now the product works and is in production. That made it the
+              right time to get its design system, UI layout and appearance
+              right, for two very different situations: operators at touch
+              terminals on the warehouse floor, often wearing gloves, and
+              supervisors and planners at a desk with dense data.
             </p>
 
             <div className="craft-section-divider" />
@@ -198,44 +202,36 @@ function Craft() {
             <h3>My approach</h3>
             <ol className="craft-approach">
               <li>
-                <strong>Measured instead of arguing:</strong> a small script
-                counted the text styles, corner radii and colors on each
-                screen. Numbers made the drift visible without judging
-                anyone's design.
+                <strong>Researched the decisions behind the current phase.</strong>{" "}
+                I asked Claude, already connected to our internal knowledge
+                base, to find every conscious decision that led to where the
+                product is today, and to compare them against industry and
+                UX best practices.
               </li>
               <li>
-                <strong>Wrote short requirements for each profile,</strong>{" "}
-                operator and desk: a handful of rules every screen must meet,
-                written so they can be checked. Text roles, one action
-                color, four status colors, two corner radii, readable
-                unavailable states and monospace for codes.
+                <strong>Mapped what the codebase already has:</strong> the
+                components and styles available today, and the guardrails
+                and skills that regulate how new screens are generated.
               </li>
               <li>
-                <strong>Set the defaults in the page type,</strong> so each
-                fix is made once and reaches every screen of that type.
+                <strong>Turned the research into a report</strong> of what is
+                available now, and built screens showing what it could be.
               </li>
               <li>
-                <strong>Showed it on screens:</strong> before and after
-                concepts, each with the user problem it solves and the
-                effect we expect.
+                <strong>Aligned with the stakeholders</strong> (front-end
+                engineers, UX designers and product managers) on the report's
+                suggestions.
               </li>
               <li>
-                <strong>Kept it from drifting</strong> with an automatic
-                screen check in the build and a design review before visual
-                changes are merged.
-              </li>
-              <li>
-                <strong>Planned the rollout in phases,</strong> ordered by
-                who sees it first, with a usability test with operators and
-                supervisors before and after each phase.
+                <strong>Built the plan</strong> for how we incorporate the
+                suggestions into the product, phase by phase.
               </li>
             </ol>
 
             <p className="craft-figure-caption">
               Four concepts. Switch between Before and After. All screens
               are rebuilt with invented data, and the counts under each
-              one are measured live from the screens on this page, with the
-              same method as the audit.
+              one are measured live from the screens on this page.
             </p>
             {defaultsScreens.map((example, i) => (
               <BeforeAfter key={example.title} example={example} index={i} />
@@ -248,27 +244,42 @@ function Craft() {
                 <h3>The impact</h3>
                 <div className="craft-stats">
                   <div className="craft-stat">
-                    <span className="craft-stat-number">8 defaults</span>
+                    <span className="craft-stat-number">27 → 4</span>
                     <span className="craft-stat-label">
-                      text, weight, color, shape, spacing, lines, states and
-                      codes, each one a team gets for free
+                      text styles become four text roles: hero, title, body
+                      and meta
                     </span>
                   </div>
                   <div className="craft-stat">
-                    <span className="craft-stat-number">2 profiles</span>
+                    <span className="craft-stat-number">30 → 11</span>
                     <span className="craft-stat-label">
-                      operator and desk, so the same rule fits a glove on a
-                      touch screen and a mouse at a desk
+                      colors become one action color, two text grays and
+                      four status colors with tints
                     </span>
                   </div>
                   <div className="craft-stat">
-                    <span className="craft-stat-number">3 phases</span>
+                    <span className="craft-stat-number">8 → 2</span>
                     <span className="craft-stat-label">
-                      from quick fixes everywhere to the remaining page
-                      types, each tested with users
+                      corner radii become one for containers and one for
+                      elements inside them
                     </span>
                   </div>
                 </div>
+                <p>
+                  <strong>In the codebase,</strong> one-off values become a
+                  small set of shared tokens and eight page-type rules. Each
+                  fix is made once, in the page type, and reaches every screen
+                  of that type, including the ones AI generates next.
+                </p>
+                <p>
+                  <strong>For customers,</strong> layouts get simpler and
+                  repeated actions look the same everywhere. Someone who has
+                  learned one table page has learned them all.
+                </p>
+                <p className="craft-figure-caption">
+                  Before: counted across the four before screens above.
+                  After: the framework's defaults.
+                </p>
               </div>
               <div>
                 <h3>The outcome</h3>
