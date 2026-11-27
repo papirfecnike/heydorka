@@ -6,6 +6,8 @@ import futurehomeResearch from "../assets/craft/futurehome/futurehome1.png";
 import futurehomeHierarchy from "../assets/craft/futurehome/futurehome2.png";
 import futurehomePrototype from "../assets/craft/futurehome/futurehome3.png";
 import ImageCarousel from "../components/ImageCarousel";
+import BeforeAfter from "../components/BeforeAfter";
+import defaultsScreens from "../data/defaultsScreens";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -70,11 +72,17 @@ const airthingsOnboarding = getAirthingsImage("onboarding");
 const airthingsEveryday = getAirthingsImage("everyday");
 const airthingsSketches = getAirthingsImage("sketches");
 
-type SectionId = "designsystems" | "vcclive" | "futurehome" | "airthings";
+type SectionId =
+  | "defaults"
+  | "designsystems"
+  | "vcclive"
+  | "futurehome"
+  | "airthings";
 
 function Craft() {
   const [openMap, setOpenMap] = useState<Record<SectionId, boolean>>({
-    designsystems: true,
+    defaults: true,
+    designsystems: false,
     vcclive: false,
     futurehome: false,
     airthings: false,
@@ -85,6 +93,7 @@ function Craft() {
     setOpenMap(
       open
         ? {
+            defaults: id === "defaults",
             designsystems: id === "designsystems",
             vcclive: id === "vcclive",
             futurehome: id === "futurehome",
@@ -109,7 +118,7 @@ function Craft() {
   const isFirstRender = useRef(true);
   useEffect(() => {
     if (isFirstRender.current) {
-      // Skip the very first run — Design Systems starts open by
+      // Skip the very first run — Defaults over decisions starts open by
       // default, and this shouldn't cause a scroll on page load.
       isFirstRender.current = false;
       return;
@@ -130,6 +139,153 @@ function Craft() {
       <section className="card">
         <h1>Case studies</h1>
 
+        {/* ================= DEFAULTS OVER DECISIONS ================= */}
+        <details
+          id="defaults"
+          className="craft-case accordion-section"
+          open={openMap.defaults}
+          onToggle={(e) => toggle("defaults", e.currentTarget.open)}
+        >
+          <summary className="craft-case-summary">
+            <span className="craft-case-title">
+              Defaults over decisions — a design framework for consistent
+              page types
+            </span>
+            <span className="craft-case-meta">
+              <span className="craft-role">Head of Design · 2025–ongoing</span>
+              <span className="craft-focus">
+                Design systems, visual consistency, UX audit, rollout
+                strategy, warehouse software
+              </span>
+            </span>
+          </summary>
+
+          <div className="accordion-content">
+            <h3>At a glance</h3>
+            <p>
+              A growing set of inconsistent screens, turned into a proposal
+              for a design framework: every screen of a page type gets good
+              visual defaults, so nobody has to decide them again. The work
+              covers an audit, the framework itself, before and after
+              concepts, and a phased rollout plan.
+            </p>
+
+            <div className="craft-section-divider" />
+
+            <h3>The challenge</h3>
+            <p>
+              The platform runs warehouse operations. It is live with its
+              first customers and moving toward a broader market launch,
+              where many more people meet it for the first time: buyers in
+              demos, evaluators in tenders, new sites in training. It
+              serves two very different situations: operators at touch
+              terminals on the warehouse floor, reading at arm's length and
+              often wearing gloves, and supervisors and planners at a desk
+              with dense data and many screens side by side.
+            </p>
+            <p>
+              Several teams were building screens in parallel. The design
+              system worked well for behavior, but had no visual defaults
+              per page type. Each screen was decided locally, and locally
+              each decision was reasonable. Added up, screens of the same
+              type looked and read differently: harder to learn, read as
+              separate products in a demo, and reopened the same questions
+              about size, color and spacing with every new screen.
+            </p>
+
+            <div className="craft-section-divider" />
+
+            <h3>My approach</h3>
+            <ol className="craft-approach">
+              <li>
+                <strong>Measured instead of arguing:</strong> a small script
+                counted the text styles, corner radii and colors on each
+                screen. Numbers made the drift visible without judging
+                anyone's design.
+              </li>
+              <li>
+                <strong>Wrote short requirements for each profile,</strong>{" "}
+                operator and desk: a handful of rules every screen must meet,
+                written so they can be checked. Text roles, one action
+                color, four status colors, two corner radii, readable
+                unavailable states and monospace for codes.
+              </li>
+              <li>
+                <strong>Set the defaults in the page type,</strong> so each
+                fix is made once and reaches every screen of that type.
+              </li>
+              <li>
+                <strong>Showed it on screens:</strong> before and after
+                concepts, each with the user problem it solves and the
+                effect we expect.
+              </li>
+              <li>
+                <strong>Kept it from drifting</strong> with an automatic
+                screen check in the build and a design review before visual
+                changes are merged.
+              </li>
+              <li>
+                <strong>Planned the rollout in phases,</strong> ordered by
+                who sees it first, with a usability test with operators and
+                supervisors before and after each phase.
+              </li>
+            </ol>
+
+            <p className="craft-figure-caption">
+              Four concepts. Switch between Before and After. All screens
+              are rebuilt with invented data, and the counts under each
+              one are measured live from the screens on this page, with the
+              same method as the audit.
+            </p>
+            {defaultsScreens.map((example, i) => (
+              <BeforeAfter key={example.title} example={example} index={i} />
+            ))}
+
+            <div className="craft-section-divider" />
+
+            <div className="craft-impact-outcome">
+              <div>
+                <h3>The impact</h3>
+                <div className="craft-stats">
+                  <div className="craft-stat">
+                    <span className="craft-stat-number">8 defaults</span>
+                    <span className="craft-stat-label">
+                      text, weight, color, shape, spacing, lines, states and
+                      codes, each one a team gets for free
+                    </span>
+                  </div>
+                  <div className="craft-stat">
+                    <span className="craft-stat-number">2 profiles</span>
+                    <span className="craft-stat-label">
+                      operator and desk, so the same rule fits a glove on a
+                      touch screen and a mouse at a desk
+                    </span>
+                  </div>
+                  <div className="craft-stat">
+                    <span className="craft-stat-number">3 phases</span>
+                    <span className="craft-stat-label">
+                      from quick fixes everywhere to the remaining page
+                      types, each tested with users
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <h3>The outcome</h3>
+                <p>
+                  The framework is a proposal, now in review. Counting
+                  styles turned a taste discussion into a shared fact
+                  everyone could look at, and the same work speaks to each
+                  audience in its own terms: launch and demos for product,
+                  build time for engineering, the task for users.
+                  Consistency isn't the goal. It's how the product gets
+                  easy to learn, reads as one, and stays fast to extend.
+                </p>
+              </div>
+            </div>
+          </div>
+        </details>
+
         {/* ================= DESIGN SYSTEMS (ELEMENT LOGIC) ================= */}
         <details
           id="designsystems"
@@ -143,7 +299,7 @@ function Craft() {
             </span>
             <span className="craft-case-meta">
               <span className="craft-role">
-                Design Systems Lead · Element Logic · 2024–ongoing
+                Design Systems Lead · Element Logic · 2024–2025
               </span>
               <span className="craft-focus">
                 Design systems strategy, component architecture, AI-assisted
