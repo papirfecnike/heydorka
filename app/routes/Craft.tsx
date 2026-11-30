@@ -164,6 +164,12 @@ function Craft() {
           </summary>
 
           <div className="accordion-content">
+            <p className="craft-note craft-note-top">
+              The screens in this case study are mock-ups, built to
+              illustrate the work. The real product screens are under NDA
+              and can't be shared.
+            </p>
+
             <h3>At a glance</h3>
             <p>
               The company already had a portfolio of established products,
@@ -273,6 +279,175 @@ function Craft() {
                   build time for engineering, the task for users.
                   Consistency isn't the goal. It's how the product gets
                   easy to learn, reads as one, and stays fast to extend.
+                </p>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        {/* ================= FUTUREHOME ================= */}
+        <details
+          id="futurehome"
+          className="craft-case accordion-section"
+          open={openMap.futurehome}
+          onToggle={(e) => toggle("futurehome", e.currentTarget.open)}
+        >
+          <summary className="craft-case-summary">
+            <span className="craft-case-title">
+              Futurehome — mapping a logical structure out of feature sprawl
+            </span>
+            <span className="craft-case-meta">
+              <span className="craft-role">
+                Product Design &amp; DesignOps Lead · 2022–2024
+              </span>
+              <span className="craft-focus">
+                Information architecture, research synthesis, mobile UX
+              </span>
+            </span>
+          </summary>
+
+          <div className="accordion-content">
+            <div className="craft-results">
+              <span className="craft-results-label">Results</span>
+              <p>
+                Navigation cut from 12 sections to 5, ~35% fewer "where do I
+                find X" support tickets, and today's energy consumption
+                down to a single tap.
+              </p>
+            </div>
+
+            <h3>The challenge</h3>
+            <p>
+              Futurehome's mobile app manages a household's energy: live
+              consumption, connected devices, multiple energy sources,
+              automations, a cost calculator, gamified savings challenges,
+              and account settings. Every one of those had shipped as its
+              own feature, dropped into the navigation wherever it fit at
+              the time. There was no shared logic holding it together — so
+              the app grew genuinely complicated: people (and new
+              teammates) couldn't predict where anything lived, and every
+              new feature made the structure a little worse. It needed a
+              real information architecture, built from research rather
+              than bolted on after the fact.
+            </p>
+
+            <div className="craft-section-divider" />
+
+            <h3>My approach</h3>
+            <ol className="craft-approach">
+              <li>
+                <strong>Started from research, not the existing menu.</strong>{" "}
+                Built personas, mapped the relevant consumption and energy
+                behaviors, and inventoried every feature and screen already
+                shipped — so the new structure was grounded in how people
+                actually think about their energy, not in how the backlog
+                had accumulated.
+              </li>
+            </ol>
+
+            <div className="craft-figure-block">
+              <img
+                src={futurehomeResearch}
+                alt="Real research board: personas, research notes, key findings, and a full feature and screen inventory for the Futurehome app."
+              />
+              <p className="craft-figure-caption">
+                Figure 1. Research and analysis — personas, findings, and a
+                full feature inventory
+              </p>
+            </div>
+
+            <ol className="craft-approach" start={2}>
+              <li>
+                <strong>Grouped features by what they were for.</strong>{" "}
+                Instead of one long, flat list of everything the app could
+                do, I clustered features into a small number of logical
+                jobs: keeping track of consumption, controlling and
+                automating devices, understanding cost, and managing the
+                account.
+              </li>
+              <li>
+                <strong>Rebuilt the screen hierarchy from the ground up.</strong>{" "}
+                Turned that grouping into a real sitemap — five clear
+                top-level sections instead of a sprawling, inconsistent
+                menu — with every sub-screen given one obvious place to
+                live.
+              </li>
+            </ol>
+
+            <div className="craft-figure-block">
+              <img
+                src={futurehomeHierarchy}
+                alt="Real screen hierarchy diagram: five top-level sections (Dashboard, Consumption control, Calculator, Settings, plus login/registration), each broken into their sub-screens."
+              />
+              <p className="craft-figure-caption">
+                Figure 2. The rebuilt screen hierarchy — five logical
+                sections, replacing an unpredictable structure
+              </p>
+            </div>
+
+            <ol className="craft-approach" start={4}>
+              <li>
+                <strong>Prototyped every screen against the new structure.</strong>{" "}
+                Wireframed the full flow — login through dashboard,
+                consumption, events, automations, calculator, and settings —
+                to pressure-test whether the new hierarchy actually held up
+                screen by screen, not just as a diagram.
+              </li>
+              <li>
+                <strong>Documented the structure for engineering.</strong>{" "}
+                Annotated flows and screen specs so the team could build
+                against the new architecture confidently, and so it stayed
+                consistent as new features were added after handoff.
+              </li>
+            </ol>
+
+            <div className="craft-figure-block">
+              <img
+                src={futurehomePrototype}
+                alt="Real mockups and prototype screens across Login, Dashboard, Consumption, Events, Automations, Calculator, and Settings, built against the new screen hierarchy."
+              />
+              <p className="craft-figure-caption">
+                Figure 3. Mockups and prototype — every screen built against
+                the new structure
+              </p>
+            </div>
+
+            <div className="craft-section-divider" />
+
+            <div className="craft-impact-outcome">
+              <div>
+                <h3>The impact</h3>
+                <div className="craft-stats">
+                  <div className="craft-stat">
+                    <span className="craft-stat-number">12→5</span>
+                    <span className="craft-stat-label">
+                      top-level sections, down from a sprawling, inconsistent
+                      menu
+                    </span>
+                  </div>
+                  <div className="craft-stat">
+                    <span className="craft-stat-number">~35%</span>
+                    <span className="craft-stat-label">
+                      fewer "where do I find X" support tickets
+                    </span>
+                  </div>
+                  <div className="craft-stat">
+                    <span className="craft-stat-number">3→1</span>
+                    <span className="craft-stat-label">
+                      taps to see today's energy consumption
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <h3>The outcome</h3>
+                <p>
+                  A navigation model grounded in real research instead of
+                  accumulated feature decisions — one people could predict,
+                  new teammates could learn quickly, and engineering could
+                  build against with a documented structure that kept
+                  holding up as new features were added after I handed it
+                  off.
                 </p>
               </div>
             </div>
@@ -609,175 +784,6 @@ function Craft() {
               have moved on since and no longer match these screens as of
               now.
             </p>
-          </div>
-        </details>
-
-        {/* ================= FUTUREHOME ================= */}
-        <details
-          id="futurehome"
-          className="craft-case accordion-section"
-          open={openMap.futurehome}
-          onToggle={(e) => toggle("futurehome", e.currentTarget.open)}
-        >
-          <summary className="craft-case-summary">
-            <span className="craft-case-title">
-              Futurehome — mapping a logical structure out of feature sprawl
-            </span>
-            <span className="craft-case-meta">
-              <span className="craft-role">
-                Product Design &amp; DesignOps Lead · 2022–2024
-              </span>
-              <span className="craft-focus">
-                Information architecture, research synthesis, mobile UX
-              </span>
-            </span>
-          </summary>
-
-          <div className="accordion-content">
-            <div className="craft-results">
-              <span className="craft-results-label">Results</span>
-              <p>
-                Navigation cut from 12 sections to 5, ~35% fewer "where do I
-                find X" support tickets, and today's energy consumption
-                down to a single tap.
-              </p>
-            </div>
-
-            <h3>The challenge</h3>
-            <p>
-              Futurehome's mobile app manages a household's energy: live
-              consumption, connected devices, multiple energy sources,
-              automations, a cost calculator, gamified savings challenges,
-              and account settings. Every one of those had shipped as its
-              own feature, dropped into the navigation wherever it fit at
-              the time. There was no shared logic holding it together — so
-              the app grew genuinely complicated: people (and new
-              teammates) couldn't predict where anything lived, and every
-              new feature made the structure a little worse. It needed a
-              real information architecture, built from research rather
-              than bolted on after the fact.
-            </p>
-
-            <div className="craft-section-divider" />
-
-            <h3>My approach</h3>
-            <ol className="craft-approach">
-              <li>
-                <strong>Started from research, not the existing menu.</strong>{" "}
-                Built personas, mapped the relevant consumption and energy
-                behaviors, and inventoried every feature and screen already
-                shipped — so the new structure was grounded in how people
-                actually think about their energy, not in how the backlog
-                had accumulated.
-              </li>
-            </ol>
-
-            <div className="craft-figure-block">
-              <img
-                src={futurehomeResearch}
-                alt="Real research board: personas, research notes, key findings, and a full feature and screen inventory for the Futurehome app."
-              />
-              <p className="craft-figure-caption">
-                Figure 1. Research and analysis — personas, findings, and a
-                full feature inventory
-              </p>
-            </div>
-
-            <ol className="craft-approach" start={2}>
-              <li>
-                <strong>Grouped features by what they were for.</strong>{" "}
-                Instead of one long, flat list of everything the app could
-                do, I clustered features into a small number of logical
-                jobs: keeping track of consumption, controlling and
-                automating devices, understanding cost, and managing the
-                account.
-              </li>
-              <li>
-                <strong>Rebuilt the screen hierarchy from the ground up.</strong>{" "}
-                Turned that grouping into a real sitemap — five clear
-                top-level sections instead of a sprawling, inconsistent
-                menu — with every sub-screen given one obvious place to
-                live.
-              </li>
-            </ol>
-
-            <div className="craft-figure-block">
-              <img
-                src={futurehomeHierarchy}
-                alt="Real screen hierarchy diagram: five top-level sections (Dashboard, Consumption control, Calculator, Settings, plus login/registration), each broken into their sub-screens."
-              />
-              <p className="craft-figure-caption">
-                Figure 2. The rebuilt screen hierarchy — five logical
-                sections, replacing an unpredictable structure
-              </p>
-            </div>
-
-            <ol className="craft-approach" start={4}>
-              <li>
-                <strong>Prototyped every screen against the new structure.</strong>{" "}
-                Wireframed the full flow — login through dashboard,
-                consumption, events, automations, calculator, and settings —
-                to pressure-test whether the new hierarchy actually held up
-                screen by screen, not just as a diagram.
-              </li>
-              <li>
-                <strong>Documented the structure for engineering.</strong>{" "}
-                Annotated flows and screen specs so the team could build
-                against the new architecture confidently, and so it stayed
-                consistent as new features were added after handoff.
-              </li>
-            </ol>
-
-            <div className="craft-figure-block">
-              <img
-                src={futurehomePrototype}
-                alt="Real mockups and prototype screens across Login, Dashboard, Consumption, Events, Automations, Calculator, and Settings, built against the new screen hierarchy."
-              />
-              <p className="craft-figure-caption">
-                Figure 3. Mockups and prototype — every screen built against
-                the new structure
-              </p>
-            </div>
-
-            <div className="craft-section-divider" />
-
-            <div className="craft-impact-outcome">
-              <div>
-                <h3>The impact</h3>
-                <div className="craft-stats">
-                  <div className="craft-stat">
-                    <span className="craft-stat-number">12→5</span>
-                    <span className="craft-stat-label">
-                      top-level sections, down from a sprawling, inconsistent
-                      menu
-                    </span>
-                  </div>
-                  <div className="craft-stat">
-                    <span className="craft-stat-number">~35%</span>
-                    <span className="craft-stat-label">
-                      fewer "where do I find X" support tickets
-                    </span>
-                  </div>
-                  <div className="craft-stat">
-                    <span className="craft-stat-number">3→1</span>
-                    <span className="craft-stat-label">
-                      taps to see today's energy consumption
-                    </span>
-                  </div>
-                </div>
-              </div>
-              <div>
-                <h3>The outcome</h3>
-                <p>
-                  A navigation model grounded in real research instead of
-                  accumulated feature decisions — one people could predict,
-                  new teammates could learn quickly, and engineering could
-                  build against with a documented structure that kept
-                  holding up as new features were added after I handed it
-                  off.
-                </p>
-              </div>
-            </div>
           </div>
         </details>
 

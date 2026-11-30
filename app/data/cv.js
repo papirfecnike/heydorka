@@ -26,6 +26,7 @@ const cv = {
         "Coach for ownership within empowered teams: mentored a mid-level designer to senior (now facing promotion) and a junior toward a strong generalist range.",
         "Established AI-assisted design workflows — shared skills, guardrails, agent workflows — freeing the team to focus on user understanding over mechanical work.",
         "Shifted design critiques from surface polish to problem-solving rigor, keeping design as the quality gate as AI adoption scales.",
+        "Work continuously with upper management to give UX a stable, strategic place in the organization.",
       ],
       caseStudy: { href: "/case-studies#designsystems", label: "See case study: Design Systems" },
     },

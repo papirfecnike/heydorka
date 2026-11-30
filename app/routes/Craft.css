@@ -816,3 +816,8 @@ details[open] > .craft-case-summary .craft-case-title::before {
     align-items: flex-start;
   }
 }
+
+/* Disclaimer at the top of a case study */
+.craft-note.craft-note-top {
+  margin: 0 0 var(--l);
+}
