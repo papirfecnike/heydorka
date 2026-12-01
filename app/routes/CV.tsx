@@ -1,7 +1,7 @@
 import "./CV.css";
 import cv from "../data/cv";
 import CVSection from "../components/CVSection";
-import cvPdf from "../assets/Dora_Makszy_CV.pdf?url";
+import cvPdf from "../assets/Dora-Makszy-CV.pdf?url";
 import caseStudiesPdf from "../assets/Dora-Makszy-Case-studies.pdf?url";
 import type { Route } from "../+types/root";
 
