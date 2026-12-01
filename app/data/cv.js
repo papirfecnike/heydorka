@@ -228,6 +228,7 @@ const cv = {
       id: "tools",
       title: "Tools & practice",
       items: [
+        "Claude and Claude Code",
         "Figma",
         "Prototyping",
         "Information Architecture",
