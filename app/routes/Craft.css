@@ -140,9 +140,14 @@ details[open] > .craft-case-summary .craft-case-title::before {
   align-items: baseline;
   margin: var(--m) 0 var(--l);
   padding: var(--m) var(--l);
-  background: var(--surface);
+  /* Its own light gray, so the callout stands out from the card */
+  background: #ebebed;
   border-left: 3px solid var(--accent);
   border-radius: var(--radius-s);
+}
+
+body.dark .craft-results {
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .craft-results-label {

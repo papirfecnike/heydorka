@@ -28,7 +28,7 @@ const cv = {
         "Shifted design critiques from surface polish to problem-solving rigor, keeping design as the quality gate as AI adoption scales.",
         "Work continuously with upper management to give UX a stable, strategic place in the organization.",
       ],
-      caseStudy: { href: "/case-studies#designsystems", label: "See case study: Design Systems" },
+      caseStudy: { href: "/case-studies#defaults", label: "See case study: Defaults over decisions" },
     },
     {
       id: 2,
