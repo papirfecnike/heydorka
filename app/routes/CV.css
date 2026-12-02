@@ -94,7 +94,6 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent);
-  border-bottom: 2px solid var(--accent);
   display: inline-block;
 }
 

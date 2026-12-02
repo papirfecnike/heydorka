@@ -13,6 +13,7 @@ function TestimonialCard({ testimonial }) {
       <figcaption>
         — {testimonial.author}
         {testimonial.company && `, ${testimonial.company}`}
+        {testimonial.year && `, ${testimonial.year}`}
       </figcaption>
     </figure>
   );

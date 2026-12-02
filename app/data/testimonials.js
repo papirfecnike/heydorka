@@ -8,6 +8,7 @@ const testimonials = [
     ],
     author: "Jonathan Gall",
     company: "Chief Product Officer",
+    year: "2023",
   },
   {
     id: 2,
@@ -17,6 +18,7 @@ const testimonials = [
     ],
     author: "Christian Hartmann",
     company: "Senior UX researcher",
+    year: "2023",
   },
   {
     id: 3,
@@ -28,6 +30,7 @@ const testimonials = [
     ],
     author: "Alex Amoroso, PhD",
     company: "Senior UX researcher",
+    year: "2023",
   },
   {
     id: 4,
@@ -37,6 +40,7 @@ const testimonials = [
     ],
     author: "Nicolas Piepenstock",
     company: "Senior Product Manager",
+    year: "2023",
   },
   {
     id: 5,
@@ -46,6 +50,7 @@ const testimonials = [
     ],
     author: "Tayzer Damasceno",
     company: "Data Analyst and Researcher",
+    year: "2023",
   },
   {
     id: 6,
@@ -57,6 +62,7 @@ const testimonials = [
     ],
     author: "Konstantinos Partheniadis",
     company: "Senior Product Designer (Prototyper)",
+    year: "2023",
   },
   {
     id: 7,
@@ -65,6 +71,7 @@ const testimonials = [
     ],
     author: "Alaa Salim",
     company: "Teaching Assistant",
+    year: "2021",
   },
 ];
 
